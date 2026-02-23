@@ -1,0 +1,44 @@
+@font-face { font-family: 'Miss Kindy'; src: url('KgMissKindyChunky-KR8y.ttf') format('truetype'); }
+html, body, a { cursor: url('https://i.imgur.com/VDhTncX.png'), auto !important; margin: 0; }
+
+body { 
+    background-image: url("https://i.imgur.com/dYAURAU.png"); 
+    height: 100vh; display: flex; justify-content: center; align-items: center; overflow: hidden; 
+}
+
+/* Sliding Topbar */
+@keyframes slideLace { from { background-position: 0 0; } to { background-position: 100% 0; } }
+.toplace, .bottomlace { 
+    background-image: url("https://i.imgur.com/LBCCa9H.png"); 
+    position: fixed; height: 37px; width: 100%; z-index: 100;
+    animation: slideLace 30s linear infinite; 
+}
+.toplace { top: 0; } .bottomlace { bottom: 0; transform: scaleY(-1); }
+
+/* Main UI */
+.ui-container { position: relative; width: 900px; z-index: 10; }
+.main-ui { width: 100%; height: auto; display: block; }
+
+/* Navigation */
+.item-center { position: absolute; transform: translate(-50%, -50%); font-family: 'Miss Kindy'; color: #A9A9A9; text-decoration: none; font-size: 20px; transition: 0.5s; }
+.item-center:hover { transform: translate(-50%, -50%) scale(1.2); color: #ffb6c1; }
+.title-1 { top: 27%; left: 20.2%; } .title-2 { top: 51.5%; left: 20.2%; } .title-3 { top: 76.5%; left: 20.3%; } 
+
+/* Corner UI (Bigger & Swaying) */
+@keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+.sway-ui { position: absolute; animation: sway 4s ease-in-out infinite; z-index: 60; }
+.music-pos { top: -10%; right: -18%; width: 340px; }
+.discord-pos { top: 22%; right: -14%; width: 300px; }
+.player-bg, .discord-pos img { width: 100%; }
+
+/* Large Ribbon Popups */
+.ribbon-gallery { position: absolute; top: 70%; left: 75%; transform: translate(-50%, -50%); width: 250px; display: flex; flex-wrap: wrap; gap: 10px; }
+.popup { position: absolute; bottom: 140%; left: 50%; transform: translate(-50%, 20px); width: 450px; opacity: 0; visibility: hidden; transition: 0.4s; pointer-events: none; }
+.ribbon-item:hover .popup { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.mini-ribbon { width: 60px; transition: 0.3s; }
+.ribbon-item:hover .mini-ribbon { transform: scale(1.2); }
+
+/* --- SMOOTH FADE TRANSITIONS (Added) --- */
+#main-image, #ribbons {
+    transition: opacity 0.5s ease-in-out;
+}

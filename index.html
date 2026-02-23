@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title> ꒰ ୨୧ ℎ𝑒𝑖𝑑𝑜𝑙𝑝ℎ  ♡ ꒱ </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="https://i.imgur.com/OkAdQ3x.png">
+    
+    <style>
+        /* This handles the smooth fade effect */
+        .main-ui {
+            transition: opacity 0.5s ease-in-out;
+            opacity: 1;
+        }
+        .fade-out {
+            opacity: 0;
+        }
+    </style>
+
+    <script type="text/javascript">
+        var titleText = "꒰ ୨୧ ℎ𝑒𝑖𝑑𝑜𝑙𝑝ℎ  ♡ ꒱ ";
+        var counter = 0;
+        function animateTitle() {
+            document.title = titleText.substring(0, counter + 1);
+            counter++;
+            if (counter >= titleText.length) {
+                setTimeout(() => { counter = 0; }, 2000); 
+            }
+            setTimeout(animateTitle, 250);
+        }
+        window.onload = animateTitle;
+    </script>
+</head>
+<body onclick="startMusic()">
+    <div class="toplace"></div>
+    <div class="bottomlace"></div>
+
+    <div class="ui-container">
+        <a href="#" class="home-btn" onclick="swapPage('home')"></a>
+        <img src="https://i.imgur.com/kRZH79e.png" class="main-ui" id="main-image">
+
+        <a href="#" class="item-center title-font title-1" onclick="swapPage('about')">About</a>
+        <a href="#" class="item-center title-font title-2">Hugs</a>
+        <a href="#" class="item-center title-font title-3">Socials</a>
+
+        <div class="sway-ui music-pos">
+            <img src="https://i.imgur.com/QWyb55S.png" class="player-bg">
+            <audio id="nirvana-player"></audio>
+        </div>
+
+        <a href="https://discord.gg/wuv" target="_blank" class="sway-ui discord-pos">
+            <img src="https://i.imgur.com/g0WluFa.png" alt="Discord">
+        </a>
+
+        <div class="ribbon-gallery" id="ribbons">
+            <div class="ribbon-item"><img src="https://i.imgur.com/rhO0zsE.png" class="popup"><img src="https://i.imgur.com/B2QS8mw.png" class="mini-ribbon"></div>
+            <div class="ribbon-item"><img src="https://i.imgur.com/ePtmiRQ.png" class="popup"><img src="https://i.imgur.com/L8w8qrE.png" class="mini-ribbon"></div>
+            <div class="ribbon-item"><img src="https://i.imgur.com/Mj4Omva.png" class="popup"><img src="https://i.imgur.com/Hy8zJ1q.png" class="mini-ribbon"></div>
+            <div class="ribbon-item"><img src="https://i.imgur.com/w78hZtv.png" class="popup"><img src="https://i.imgur.com/nVznyyX.png" class="mini-ribbon"></div>
+            <div class="ribbon-item"><img src="https://i.imgur.com/qyvpqek.png" class="popup"><img src="https://i.imgur.com/svYJ1ga.png" class="mini-ribbon"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- MUSIC LOGIC ---
+        var tracks = ["lithium.mp3", "comeasyouare.mp3", "school.mp3"];
+        var webBackups = [
+            "https://archive.org/download/nirvana-lithium/Nirvana%20-%20Lithium.mp3",
+            "https://archive.org/download/nirvana-come-as-you-are/Nirvana%20-%20Come%20As%20You%20Are.mp3",
+            "https://archive.org/download/nirvana-school/Nirvana%20-%20School.mp3"
+        ];
+        var currentTrackIndex = 0;
+        var audio = document.getElementById("nirvana-player");
+        var hasStarted = false;
+
+        function startMusic() {
+            if (!hasStarted) {
+                playNirvana();
+                hasStarted = true;
+            }
+        }
+
+        function playNirvana() {
+            audio.src = tracks[currentTrackIndex]; 
+            audio.volume = 0.4;
+            audio.play().catch(() => {
+                // If local file fails, use web link automatically
+                audio.src = webBackups[currentTrackIndex];
+                audio.play();
+            });
+        }
+
+        audio.onended = function() {
+            currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
+            playNirvana();
+        };
+
+        // --- SMOOTH PAGE SWAP LOGIC ---
+        function swapPage(page) {
+            event.preventDefault();
+            const mainImg = document.getElementById('main-image');
+            const ribbons = document.getElementById('ribbons');
+
+            // 1. Start fading out
+            mainImg.classList.add('fade-out');
+
+            setTimeout(() => {
+                // 2. Change the content while invisible
+                if (page === 'about') {
+                    mainImg.src = "https://i.imgur.com/bp2kUWH.png";
+                    ribbons.style.display = 'none';
+                } else if (page === 'home') {
+                    mainImg.src = "https://i.imgur.com/kRZH79e.png";
+                    ribbons.style.display = 'flex';
+                }
+
+                // 3. Fade back in
+                mainImg.classList.remove('fade-out');
+            }, 500); // 500ms matches the CSS transition time
+        }
+    </script>
+</body>
+</html>
